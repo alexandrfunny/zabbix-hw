@@ -15,3 +15,7 @@
 Server=192.168.56.10
 ServerActive=192.168.56.10
 Hostname=zabbix-agent-1
+## 5. Скриншоты и артефакты
+* ![Скриншот Zabbix 1](img/zabbix-agent-1/image_d466b7.png)
+* ![Скриншот Zabbix 2](img/zabbix-agent-1/image_d466d9.png)
+* ![Скриншот Zabbix 3](img/zabbix-agent-1/image_d46a75.png)
