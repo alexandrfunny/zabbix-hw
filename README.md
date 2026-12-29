@@ -21,10 +21,31 @@
 Server=192.168.56.10
 ServerActive=192.168.56.10
 Hostname=zabbix-agent-1
+```
+
+Резервная копия конфигурации перед очисткой сохранена в `/etc/zabbix/zabbix_agentd.conf.bak`.
+
+## 3. Выполненные работы и устранение проблем
+* **Переключение шаблона:** узел переведён на пассивный шаблон `Linux by Zabbix agent` для стабильного индикатора **ZBX**.
+* **Очистка конфига:** удалены дублирующиеся строки `Server`, `ServerActive` и `Hostname` (строки 117, 171 и 182), выполнен перезапуск службы `zabbix-agent`.
+* **Разбор старых записей в логах:**
+  * `host [zabbix-agent-1] not found` и `connection from "192.168.56.11" rejected` относились к этапу до перезапуска агента и смены шаблона.
+  * Временные ошибки расчёта `vfs.dev.read.await[sda]` и `vfs.dev.write.await[sda]` (`not enough data`) связаны с накоплением первых выборок после запуска.
+* **Проверка логов после перезапуска (`2026-12-28 21:41:01`):** фильтрация по времени старта вернула `Clean` — новых ошибок `not found`, `rejected` и `failed` не зафиксировано.
+
+## 4. Результаты проверки в Zabbix UI (`Последние данные`)
+Применён фильтр по узлу `zabbix-agent-1` и подфильтр **С данными** (отображено **32 из 32** элементов, в резерве **Без данных +10** для редких/инвентарных метрик).
+
+| Категория | Примеры метрик и значений | Статус |
+| :--- | :--- | :--- |
+| Доступность | `Linux: Zabbix agent availability` = `available (1)`, `Linux: Zabbix agent ping` = `Up (1)` | ОК |
+| CPU и нагрузка | `CPU utilization` ~`0.32%`, `Load average` `0`, `Number of CPUs` `1` | ОК |
+| Память и swap | `Total memory` `964.62 MB`, `Available memory` `743.04 MB` (`~77%`), `Memory utilization` `~22.97%`, `Free swap space` `975 MB` (`100%`) | ОК |
+| Система | `System uptime` `07:20:21`, `Number of processes` `82`, `System local time` `28.12.2026 21:48:52` | ОК |
 
 ## 5. Скриншоты и артефакты
 Файлы размещены в каталоге `img/zabbix-agent-1/`:
 
-* ![Скриншот Zabbix — данные узла 1](https://raw.githubusercontent.com/alexandrfunny/zabbix-hw/main/img/zabbix-agent-1/image_d466b7.png)
-* ![Скриншот Zabbix — данные узла 2](https://raw.githubusercontent.com/alexandrfunny/zabbix-hw/main/img/zabbix-agent-1/image_d466d9.png)
-* ![Скриншот Zabbix — данные узла 3](https://raw.githubusercontent.com/alexandrfunny/zabbix-hw/main/img/zabbix-agent-1/image_d46a75.png)
+* ![Скриншот Zabbix — данные узла 1](img/zabbix-agent-1/image_d466b7.png)
+* ![Скриншот Zabbix — данные узла 2](img/zabbix-agent-1/image_d466d9.png)
+* ![Скриншот Zabbix — данные узла 3](img/zabbix-agent-1/image_d46a75.png)
