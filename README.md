@@ -47,6 +47,7 @@ Hostname=zabbix-agent-1
 Файлы размещены в каталоге `img/zabbix-agent-1/`:
 
 * ![Скриншот Zabbix — данные узла 3](img/zabbix-agent-1/image_d46a75.png)
-* ![Скриншот Zabbix — данные узла 1](img/zabbix-agent-1/image_d466b7.png)
 * ![Скриншот Zabbix — данные узла 2](img/zabbix-agent-1/image_d466d9.png)
+* ![Скриншот Zabbix — данные узла 1](img/zabbix-agent-1/image_d466b7.png)
+
 
