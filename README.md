@@ -54,11 +54,12 @@ sudo systemctl enable zabbix-agent
 * **Лог агента (`zabbix_agentd.log`):** *догрузить скриншот работы агента с сервером.*
 * **Последние данные (`Monitoring > Latest data`):**
 
-![Monitoring -> Latest data (метрики узла)](img/zabbix-agent-1/image_d466b7.png)
+![Monitoring -> Latest data (сводка метрик)](img/zabbix-agent-1/image_d46a75.png)
 
 ![Monitoring -> Latest data (фильтр по узлу)](img/zabbix-agent-1/image_d466d9.png)
 
-![Monitoring -> Latest data (сводка метрик)](img/zabbix-agent-1/image_d46a75.png)
+![Monitoring -> Latest data (метрики узла)](img/zabbix-agent-1/image_d466b7.png)
+
 
 ---
 
