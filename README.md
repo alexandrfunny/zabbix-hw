@@ -24,9 +24,7 @@ sudo systemctl enable zabbix-server apache2
 ```
 
 ### Скриншоты
-> Примечание: по эталону здесь ожидается скриншот авторизации/дашборда веб-интерфейса Zabbix. При наличии добавьте его в `img/zabbix-agent-1/` и замените ссылку ниже.
-
-![Веб-интерфейс / дашборд Zabbix (требуется заменить на скриншот входа/дашборда)](img/zabbix-agent-1/image_d466b7.png)
+![Веб-интерфейс Zabbix — Global view (сервер запущен)](img/zabbix-agent-1/image_82ab57.png)
 
 ---
 
@@ -56,11 +54,11 @@ sudo systemctl enable zabbix-agent
 * **Лог агента (`zabbix_agentd.log`):** *догрузить скриншот работы агента с сервером.*
 * **Последние данные (`Monitoring > Latest data`):**
 
+![Monitoring -> Latest data (метрики узла)](img/zabbix-agent-1/image_d466b7.png)
+
 ![Monitoring -> Latest data (фильтр по узлу)](img/zabbix-agent-1/image_d466d9.png)
 
 ![Monitoring -> Latest data (сводка метрик)](img/zabbix-agent-1/image_d46a75.png)
 
 ---
 
-## Задание 3* (опционально). Zabbix Agent на Windows
-*Скриншот `Latest data` со свободным местом на диске `C:` не прикладывался.*
